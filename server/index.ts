@@ -2,9 +2,14 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { spawn } from "child_process";
 
 const app = express();
 const httpServer = createServer(app);
+
+// Start Java Backend (MySQL + Spring Boot)
+const backend = spawn("bash", ["scripts/start-backend.sh"], { stdio: "inherit" });
+backend.on('error', (err) => console.error('Failed to start backend:', err));
 
 declare module "http" {
   interface IncomingMessage {
